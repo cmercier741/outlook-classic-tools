@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>2db0b378-0410-4517-be21-3006942fc991</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Christopher Mercier</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Classic Tools"/>
+  <Description DefaultValue="Make a meeting from any email, and duplicate any calendar event."/>
+  <IconUrl DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://cmercier741.github.io/outlook-classic-tools/index.html"/>
+  <AppDomains>
+    <AppDomain>https://cmercier741.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://cmercier741.github.io/outlook-classic-tools/commands.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+    <Rule xsi:type="ItemIs" ItemType="Appointment" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.3">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url"/>
+
+          <!-- Reading an email -->
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="ctReadGroup">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="ctReadMakeMeeting">
+                  <Label resid="MakeMeeting.Label"/>
+                  <Supertip>
+                    <Title resid="MakeMeeting.Label"/>
+                    <Description resid="MakeMeeting.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Meeting.16"/>
+                    <bt:Image size="32" resid="Meeting.32"/>
+                    <bt:Image size="80" resid="Meeting.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>makeMeetingFromEmail</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+          <!-- Writing an email -->
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="ctComposeGroup">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="ctComposeMakeMeeting">
+                  <Label resid="MakeMeeting.Label"/>
+                  <Supertip>
+                    <Title resid="MakeMeeting.Label"/>
+                    <Description resid="MakeMeeting.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Meeting.16"/>
+                    <bt:Image size="32" resid="Meeting.32"/>
+                    <bt:Image size="80" resid="Meeting.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>makeMeetingFromEmail</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+          <!-- Viewing a meeting you were invited to -->
+          <ExtensionPoint xsi:type="AppointmentAttendeeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="ctAttendeeGroup">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="ctAttendeeDuplicate">
+                  <Label resid="Duplicate.Label"/>
+                  <Supertip>
+                    <Title resid="Duplicate.Label"/>
+                    <Description resid="Duplicate.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Duplicate.16"/>
+                    <bt:Image size="32" resid="Duplicate.32"/>
+                    <bt:Image size="80" resid="Duplicate.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>duplicateEvent</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+
+          <!-- Viewing or editing a meeting you organized -->
+          <ExtensionPoint xsi:type="AppointmentOrganizerCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="ctOrganizerGroup">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="ctOrganizerDuplicate">
+                  <Label resid="Duplicate.Label"/>
+                  <Supertip>
+                    <Title resid="Duplicate.Label"/>
+                    <Description resid="Duplicate.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Duplicate.16"/>
+                    <bt:Image size="32" resid="Duplicate.32"/>
+                    <bt:Image size="80" resid="Duplicate.80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>duplicateEvent</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Meeting.16" DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/meeting-16.png"/>
+        <bt:Image id="Meeting.32" DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/meeting-32.png"/>
+        <bt:Image id="Meeting.80" DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/meeting-80.png"/>
+        <bt:Image id="Duplicate.16" DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/duplicate-16.png"/>
+        <bt:Image id="Duplicate.32" DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/duplicate-32.png"/>
+        <bt:Image id="Duplicate.80" DefaultValue="https://cmercier741.github.io/outlook-classic-tools/assets/duplicate-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://cmercier741.github.io/outlook-classic-tools/commands.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Classic Tools"/>
+        <bt:String id="MakeMeeting.Label" DefaultValue="Make Meeting"/>
+        <bt:String id="Duplicate.Label" DefaultValue="Duplicate Event"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="MakeMeeting.Tip" DefaultValue="Open a new meeting invite with this email's people, subject and message. Then turn on Teams or Zoom and send."/>
+        <bt:String id="Duplicate.Tip" DefaultValue="Open a new invite with this event's title, time, location, attendees and description. The old Teams/Zoom link is removed."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
